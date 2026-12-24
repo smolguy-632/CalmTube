@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Default CalmTube home wallpaper: a quiet pastel gradient.
+  To use your own image.png, either pick it in Settings -> CalmTube -> Home wallpaper,
+  or drop it at app/src/main/res/drawable-nodpi/calm_wallpaper.png and rebuild.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="135"
+                android:endColor="#7C8CE8"
+                android:centerColor="#E7A9D0"
+                android:startColor="#F9D8BD"
+                android:type="linear" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerColor="#66FFFFFF"
+                android:endColor="#00FFFFFF"
+                android:gradientRadius="85%"
+                android:centerX="0.25"
+                android:centerY="0.18"
+                android:type="radial" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerColor="#4089B7F5"
+                android:endColor="#0089B7F5"
+                android:gradientRadius="80%"
+                android:centerX="0.82"
+                android:centerY="0.85"
+                android:type="radial" />
+        </shape>
+    </item>
+</layer-list>

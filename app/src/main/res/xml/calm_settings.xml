@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory app:title="@string/calm_hide_ai_videos">
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            app:key="calm_hide_ai_videos"
+            app:summary="@string/calm_hide_ai_videos_summary"
+            app:title="@string/calm_hide_ai_videos" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            app:key="calm_hide_brainrot"
+            app:summary="@string/calm_hide_brainrot_summary"
+            app:title="@string/calm_hide_brainrot" />
+
+        <EditTextPreference
+            app:key="calm_blocked_terms"
+            app:summary="@string/calm_blocked_terms_summary"
+            app:title="@string/calm_blocked_terms"
+            app:useSimpleSummaryProvider="true" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/calm_grayscale_videos">
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            app:key="calm_grayscale_videos"
+            app:summary="@string/calm_grayscale_videos_summary"
+            app:title="@string/calm_grayscale_videos" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/calm_shorts">
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            app:key="calm_shorts"
+            app:summary="@string/calm_shorts_summary"
+            app:title="@string/calm_shorts" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            app:dependency="calm_shorts"
+            app:key="calm_silence_phonk_shorts"
+            app:summary="@string/calm_silence_phonk_shorts_summary"
+            app:title="@string/calm_silence_phonk_shorts" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            app:dependency="calm_shorts"
+            app:key="calm_mute_short_end"
+            app:summary="@string/calm_mute_short_end_summary"
+            app:title="@string/calm_mute_short_end" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/calm_wallpaper">
+
+        <Preference
+            app:key="calm_wallpaper_pick"
+            app:summary="@string/calm_wallpaper_summary"
+            app:title="@string/calm_wallpaper" />
+
+        <Preference
+            app:key="calm_wallpaper_reset"
+            app:summary="@string/calm_wallpaper_reset_summary"
+            app:title="@string/calm_wallpaper_reset" />
+
+    </PreferenceCategory>
+
+</PreferenceScreen>
