@@ -31,12 +31,17 @@ object CalmContentFilter {
     private fun matches(text: String, patterns: List<Regex>): Boolean =
         patterns.any { it.containsMatchIn(text) }
 
+    private val PHONK_TITLE = Regex("""\bphonk\b""", RegexOption.IGNORE_CASE)
+
     fun isFiltered(
         title: String?,
         description: String? = null,
         uploader: String? = null,
         tags: List<String> = emptyList()
     ): Boolean {
+        // Hard block: never surface phonk-titled content (any casing: phonk/Phonk/PHONK).
+        if (!title.isNullOrBlank() && PHONK_TITLE.containsMatchIn(title)) return true
+
         if (!CalmPreferences.hideAiVideos && !CalmPreferences.hideBrainrot &&
             CalmPreferences.customBlockedTerms.isEmpty()
         ) return false

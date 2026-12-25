@@ -50,11 +50,14 @@ object CalmPreferences {
     }
 
     /**
-     * Detects phonk / high-energy trend music shorts from their metadata.
-     * Audio content itself is not analysed on-device, so this is a conservative
-     * metadata-based check; the end-of-short mute acts as a general safety net.
+     * Detects phonk / high-energy trend music from metadata.
+     * If the title contains "phonk" (any casing), it's treated as phonk and must
+     * never be audible. Audio content itself is not analysed on-device.
      */
     fun isPhonkShort(streams: Streams): Boolean {
+        val title = streams.title.orEmpty()
+        if (PHONK_TITLE.containsMatchIn(title)) return true
+
         if (!calmShorts || !silencePhonkShorts) return false
         val text = listOfNotNull(
             streams.title,
@@ -64,6 +67,8 @@ object CalmPreferences {
 
         return PHONK_PATTERNS.any { it.containsMatchIn(text) }
     }
+
+    private val PHONK_TITLE = Regex("""\bphonk\b""", RegexOption.IGNORE_CASE)
 
     private val PHONK_PATTERNS = listOf(
         Regex("""\bphonk\b"""),

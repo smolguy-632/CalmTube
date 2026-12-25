@@ -70,7 +70,6 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         runCatching {
             binding.calmWallpaper.load(Uri.parse(uri)) {
                 error(R.drawable.calm_wallpaper)
-                fallback(R.drawable.calm_wallpaper)
             }
         }.onFailure {
             binding.calmWallpaper.setImageResource(R.drawable.calm_wallpaper)
