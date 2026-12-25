@@ -24,6 +24,7 @@ import androidx.core.view.children
 import androidx.core.view.doOnPreDraw
 import androidx.core.view.get
 import androidx.core.view.isNotEmpty
+import androidx.core.view.isVisible
 import androidx.core.view.size
 import androidx.core.widget.NestedScrollView
 import androidx.lifecycle.lifecycleScope
@@ -228,7 +229,7 @@ class MainActivity : AbstractPlayerHostActivity() {
                 startActivity(Intent(this, SettingsActivity::class.java))
                 return@setOnItemSelectedListener false
             }
-            if (it.itemId == R.id.subscriptionsFragment) loadSubscriptions()
+            if (it.itemId == R.id.subscriptionsFragment) subscriptionsViewModel.fetchSubscriptions(this)
             navigateToBottomSelectedItem(it)
             true
         }
