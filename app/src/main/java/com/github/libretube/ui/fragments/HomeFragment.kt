@@ -10,6 +10,7 @@ import com.github.libretube.R
 import com.github.libretube.databinding.FragmentHomeBinding
 import com.github.libretube.ui.activities.MainActivity
 import com.github.libretube.util.CalmPreferences
+import java.io.File
 
 /**
  * CalmTube home screen: wallpaper + centered search bar only.
@@ -42,8 +43,17 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             return
         }
 
+        val model: Any = when {
+            uri.startsWith("content://") || uri.startsWith("file://") -> Uri.parse(uri)
+            uri.startsWith("/") -> {
+                val file = File(uri)
+                if (file.exists()) file else Uri.parse(uri)
+            }
+            else -> Uri.parse(uri)
+        }
+
         runCatching {
-            binding.calmWallpaper.load(Uri.parse(uri)) {
+            binding.calmWallpaper.load(model) {
                 error(R.drawable.calm_wallpaper)
             }
         }.onFailure {

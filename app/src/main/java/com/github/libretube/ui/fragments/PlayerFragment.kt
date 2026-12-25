@@ -590,6 +590,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
             }
 
             playerController = it
+            com.github.libretube.util.CalmVideoEffects.applyToPlayer(playerController)
             playerController.addListener(playerListener)
             connectToPlayerView(playerController)
             updatePlayPauseButton()

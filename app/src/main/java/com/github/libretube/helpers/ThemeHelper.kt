@@ -76,26 +76,32 @@ object ThemeHelper {
      * change the app icon
      */
     fun changeIcon(context: Context, newLogoActivityAlias: String) {
-        // Disable Old Icon(s)
-        for (appIcon in IconsSheetAdapter.availableIcons) {
-            val activityClass = context.packageName.removeSuffix(".debug") + "." + appIcon.activityAlias
+        // Component class names are declared in the manifest (namespace), while the
+        // package is the installed applicationId (which may differ after rebranding).
+        val componentPackage = context.packageName
+        val classPrefix = "com.github.libretube."
 
-            // remove old icons
+        for (appIcon in IconsSheetAdapter.availableIcons) {
+            val component = ComponentName(componentPackage, classPrefix + appIcon.activityAlias)
+            val state = context.packageManager.getComponentEnabledSetting(component)
+            if (state != PackageManager.COMPONENT_ENABLED_STATE_DISABLED) {
+                runCatching {
+                    context.packageManager.setComponentEnabledSetting(
+                        component,
+                        PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                        PackageManager.DONT_KILL_APP
+                    )
+                }
+            }
+        }
+
+        runCatching {
             context.packageManager.setComponentEnabledSetting(
-                ComponentName(context.packageName, activityClass),
-                PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                ComponentName(componentPackage, classPrefix + newLogoActivityAlias),
+                PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
                 PackageManager.DONT_KILL_APP
             )
         }
-
-        // set the class name for the activity alias
-        val newLogoActivityClass = context.packageName.removeSuffix(".debug") + "." + newLogoActivityAlias
-        // Enable New Icon
-        context.packageManager.setComponentEnabledSetting(
-            ComponentName(context.packageName, newLogoActivityClass),
-            PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
-            PackageManager.DONT_KILL_APP
-        )
     }
 
     /**
