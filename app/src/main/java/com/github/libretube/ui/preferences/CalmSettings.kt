@@ -25,7 +25,9 @@ class CalmSettings : BasePreferenceFragment() {
         setPreferencesFromResource(R.xml.calm_settings, rootKey)
 
         findPreference<Preference>("calm_wallpaper_pick")?.setOnPreferenceClickListener {
-            pickWallpaper.launch(arrayOf("image/*"))
+            pickWallpaper.launch(
+                arrayOf("image/*", "image/jpeg", "image/png", "image/webp", "image/gif", "image/bmp")
+            )
             true
         }
 
