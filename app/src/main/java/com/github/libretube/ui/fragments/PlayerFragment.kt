@@ -1132,6 +1132,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
 
     private fun startShortAudioMonitor() {
         if (!::streams.isInitialized || !streams.isShort || !CalmPreferences.calmShorts) return
+        updateShortAudioMuting()
         if (shortAudioMonitor == null) {
             shortAudioMonitor = Runnable {
                 updateShortAudioMuting()
@@ -1147,22 +1148,23 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
     }
 
     /**
-     * Silences Shorts flagged as phonk, and mutes the final seconds of every Short
-     * so sudden phonk/login-style audio stingers cannot startle the user.
+     * Never play phonk. If a video's title contains "phonk" (any casing), mute it
+     * immediately. For Shorts, also mute the final seconds to avoid sudden stingers.
      */
     private fun updateShortAudioMuting() {
         if (!::playerController.isInitialized || !::streams.isInitialized) return
 
-        val shouldMute = if (!streams.isShort || !CalmPreferences.calmShorts) {
-            false
-        } else {
-            val isPhonk = CalmPreferences.isPhonkShort(streams)
-            val remainingMs = streams.duration * 1000L - playerController.currentPosition
-            val isAtEnd = CalmPreferences.muteShortEnd &&
-                streams.duration > 0 &&
-                remainingMs <= CalmPreferences.SHORTS_END_MUTE_WINDOW_MS
-            isPhonk || isAtEnd
-        }
+        val titleHasPhonk = Regex("""\bphonk\b""", RegexOption.IGNORE_CASE)
+            .containsMatchIn(streams.title.orEmpty())
+        val isShortCalm = streams.isShort && CalmPreferences.calmShorts
+        val isPhonk = CalmPreferences.isPhonkShort(streams)
+        val remainingMs = streams.duration * 1000L - playerController.currentPosition
+        val isAtEnd = isShortCalm &&
+            CalmPreferences.muteShortEnd &&
+            streams.duration > 0 &&
+            remainingMs <= CalmPreferences.SHORTS_END_MUTE_WINDOW_MS
+
+        val shouldMute = titleHasPhonk || (isShortCalm && (isPhonk || isAtEnd))
 
         if (shouldMute && !shortAudioMuted) {
             previousShortVolume = playerController.volume
