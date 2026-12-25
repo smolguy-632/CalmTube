@@ -200,6 +200,8 @@ class MainActivity : AbstractPlayerHostActivity() {
         } catch (_: Exception) {
             R.id.homeFragment
         }
+        // CalmTube: compact bottom bar without label-driven height changes.
+        binding.bottomNav.labelVisibilityMode = com.google.android.material.navigation.NavigationBarView.LABEL_VISIBILITY_UNLABELED
 
         // set default tab as start fragment
         navController.graph = navController.navInflater.inflate(R.navigation.nav).also {
@@ -222,7 +224,13 @@ class MainActivity : AbstractPlayerHostActivity() {
             if (resources.configuration.smallestScreenWidthDp >= MINIMUM_SCREEN_SIZE_TABLET) {
                 fixBottomNavSelectionIndicatorWidth()
             }
+            if (it.itemId == R.id.settingsFragment) {
+                startActivity(Intent(this, SettingsActivity::class.java))
+                return@setOnItemSelectedListener false
+            }
+            if (it.itemId == R.id.subscriptionsFragment) loadSubscriptions()
             navigateToBottomSelectedItem(it)
+            true
         }
 
         if (binding.bottomNav.menu.children.none { it.itemId == startFragmentId }) deselectBottomBarItems()
@@ -382,8 +390,10 @@ class MainActivity : AbstractPlayerHostActivity() {
             }
 
             searchItem.setIcon(searchIconResource)
+            val isHome = destination.id == R.id.homeFragment
             // On the CalmTube home screen, search lives in the centered search bar only.
-            searchItem.isVisible = destination.id != R.id.homeFragment
+            searchItem.isVisible = !isHome
+            binding.appBarLayout.isVisible = !isHome
         }
 
         searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {

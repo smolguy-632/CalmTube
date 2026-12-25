@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- CalmTube home screen: a quiet wallpaper with a centered search bar instead of a recommendation feed. -->
+<!-- CalmTube home screen: wallpaper + centered search bar. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -11,56 +11,36 @@
         android:id="@+id/calm_wallpaper"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:contentDescription="@string/calm_title"
+        android:contentDescription="@string/calm_wallpaper"
         android:scaleType="centerCrop"
         android:src="@drawable/calm_wallpaper" />
 
     <View
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#1A000000" />
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/calm_settings_button"
-        style="?materialIconButtonFilledTonalStyle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="top|end"
-        android:layout_margin="16dp"
-        android:contentDescription="@string/calm_settings"
-        app:icon="@drawable/ic_settings" />
+        android:background="#12000000" />
 
     <LinearLayout
         android:id="@+id/calm_home_content"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:gravity="center_horizontal"
+        android:layout_height="match_parent"
+        android:gravity="center"
         android:orientation="vertical"
-        android:paddingHorizontal="28dp">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp"
-            android:shadowColor="#66000000"
-            android:shadowDx="0"
-            android:shadowDy="2"
-            android:shadowRadius="8"
-            android:text="@string/calm_title"
-            android:textColor="#FFFFFF"
-            android:textSize="34sp"
-            android:textStyle="bold" />
+        android:paddingHorizontal="24dp">
 
         <LinearLayout
             android:id="@+id/calm_search_bar"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
+            android:layout_height="54dp"
+            android:layout_marginHorizontal="8dp"
             android:background="@drawable/calm_search_bar_bg"
+            android:clickable="true"
+            android:elevation="2dp"
+            android:focusable="true"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingStart="20dp"
-            android:paddingEnd="20dp"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
             tools:ignore="UsingOnClickInXml">
 
             <ImageView
@@ -69,30 +49,18 @@
                 android:layout_marginEnd="14dp"
                 android:contentDescription="@string/search_hint"
                 android:src="@drawable/ic_search"
-                app:tint="#3A3A4A" />
+                app:tint="#1F1F1F" />
 
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:singleLine="true"
                 android:text="@string/calm_search_hint"
-                android:textColor="#3A3A4A"
+                android:textColor="#1F1F1F"
                 android:textSize="16sp" />
 
         </LinearLayout>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:gravity="center"
-            android:shadowColor="#66000000"
-            android:shadowDx="0"
-            android:shadowDy="1"
-            android:shadowRadius="6"
-            android:text="@string/calm_tagline"
-            android:textColor="#FFFFFF"
-            android:textSize="14sp" />
 
     </LinearLayout>
 
